@@ -1,0 +1,397 @@
+/* Botón reservado: estilo verde, accesible y moderno */
+.btn-reserved {
+  background-color: #b822c5; /* Verde */
+  color: #fff;
+  padding: 0.5rem 1.5rem;
+  border: none;
+  border-radius: 0.375rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: default;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  opacity: 0.85;
+  pointer-events: none;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+/* Botón primario: estilo moderno y accesible */
+.btn-primary {
+  background-color: #2563eb; /* Azul intenso */
+  color: #fff;
+  padding: 0.5rem 1.5rem;
+  border: none;
+  border-radius: 0.375rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  transition: background 0.2s, box-shadow 0.2s, transform 0.1s;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: #1d4ed8;
+  box-shadow: 0 2px 8px rgba(37,99,235,0.15);
+  outline: none;
+  transform: translateY(-1px) scale(1.03);
+}
+
+.btn-primary:active {
+  background-color: #1e40af;
+  transform: scale(0.98);
+}
+/* /frontend/src/index.css */
+
+/* --- 1. SISTEMA DE DISEÑO (VARIABLES GLOBALES) --- */
+:root {
+  /* Paleta de Colores */
+  --color-primary-500: #3B82F6; /* Azul Primario */
+  --color-primary-600: #2563EB; /* Azul más oscuro para hover */
+  --color-background: #F3F4F6; /* Gris claro de fondo */
+  --color-surface: #FFFFFF;    /* Blanco para tarjetas */
+  --color-text-primary: #1F2937;  /* Gris muy oscuro para texto */
+  --color-text-secondary: #6B7280;/* Gris medio para texto secundario */
+  --color-border: #E5E7EB;     /* Gris claro para bordes */
+  
+  --color-success: #22C55E; /* Verde */
+  --color-warning: #F59E0B; /* Ámbar */
+  --color-danger: #EF4444;  /* Rojo */
+
+  /* Tipografía */
+  --font-family-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+
+  /* Espaciado */
+  --space-xs: 0.25rem;
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 1.5rem;
+  --space-xl: 2rem;
+  
+  /* Otros */
+  --border-radius: 0.5rem;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --transition-fast: all 0.2s ease-in-out;
+}
+
+/* --- 2. RESET Y ESTILOS GLOBALES --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family-sans);
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  line-height: 1.5;
+}
+
+/* --- 3. LAYOUT PRINCIPAL DE LA APP --- */
+#root {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+}
+
+.app-header {
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-m) var(--space-l);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.app-header__title {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  margin: 0;
+}
+
+.app-header__user-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+}
+
+.app-main {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-xl);
+}
+
+/* Layout para centrar Login/Registro */
+.auth-layout {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-grow: 1;
+}
+
+/* --- 4. COMPONENTES REUTILIZABLES --- */
+
+/* Card */
+.card {
+  background-color: var(--color-surface);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-xl);
+  width: 100%;
+  max-width: 450px;
+}
+
+.card__title {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  margin-top: 0;
+  margin-bottom: var(--space-l);
+  text-align: center;
+}
+
+/* Form */
+.form-group {
+  margin-bottom: var(--space-l);
+}
+
+.form-group label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: var(--space-s);
+}
+
+.form-input {
+  width: 100%;
+  padding: var(--space-s) var(--space-m);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  font-size: var(--font-size-base);
+  transition: var(--transition-fast);
+}
+
+.form-input:focus {
+  outline: 2px solid var(--color-primary-500);
+  outline-offset: 2px;
+  border-color: transparent;
+}
+
+/* Button */
+.btn {
+  display: inline-block;
+  padding: var(--space-s) var(--space-l);
+  border-radius: var(--border-radius);
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  border: 1px solid transparent;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn--primary {
+  background-color: var(--color-primary-500);
+  color: white;
+}
+.btn--primary:hover {
+  background-color: var(--color-primary-600);
+}
+
+.btn--secondary {
+  background-color: transparent;
+  color: var(--color-primary-500);
+  border-color: var(--color-primary-500);
+}
+.btn--secondary:hover {
+  background-color: var(--color-primary-500);
+  color: white;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+/* Auth Toggle */
+.auth-toggle {
+  text-align: center;
+  margin-top: var(--space-l);
+}
+.auth-toggle button {
+  background: none;
+  border: none;
+  color: var(--color-primary-500);
+  font-weight: 600;
+  cursor: pointer;
+  padding: var(--space-xs);
+}
+
+/* Status Badge */
+.status-badge {
+  display: inline-block;
+  padding: var(--space-xs) var(--space-s);
+  border-radius: 9999px;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.status-badge--pending {
+  background-color: #FEF3C7; /* Amber-100 */
+  color: #92400E; /* Amber-800 */
+}
+.status-badge--reserved {
+  background-color: #D1FAE5; /* Green-100 */
+  color: #065F46; /* Green-800 */
+}
+
+/* --- 5. ESTILOS ESPECÍFICOS DE PÁGINA --- */
+
+/* Dashboard del Operador */
+.requests-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  border-radius: var(--border-radius);
+  overflow: hidden; /* para que el radius aplique a la tabla */
+}
+
+.requests-table th, .requests-table td {
+  padding: var(--space-m);
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.requests-table th {
+  background-color: var(--color-background);
+  font-size: var(--font-size-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-secondary);
+}
+
+/* Mensajes de feedback (para Login/Registro) */
+.message {
+  padding: var(--space-m);
+  margin-top: var(--space-l);
+  border-radius: var(--border-radius);
+  text-align: center;
+  font-weight: 500;
+}
+
+.message--error {
+  background-color: #FEE2E2; /* Red-100 */
+  color: #991B1B; /* Red-800 */
+}
+
+.message--success {
+  background-color: #D1FAE5; /* Green-100 */
+  color: #065F46; /* Green-800 */
+}
+
+/* Títulos dentro del contenido principal */
+.page-title {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  margin-bottom: var(--space-l);
+  text-align: center;
+}
+
+/* --- 6. ESTILOS DE PÁGINA: DASHBOARD DE USUARIO --- */
+
+.user-dashboard {
+  display: grid;
+  grid-template-columns: 1fr; /* Una columna por defecto */
+  gap: var(--space-xl);
+}
+
+/* --- DISEÑO RESPONSIVO --- */
+/* En pantallas más grandes, dos columnas */
+@media (min-width: 992px) {
+  .user-dashboard {
+    grid-template-columns: 350px 1fr; /* Columna fija para el form, flexible para la lista */
+  }
+}
+
+.requests-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-l);
+}
+
+.request-card {
+  /* Hereda de .card, pero con menos padding para ser más compacto */
+  padding: var(--space-l); 
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+.request-card__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--font-size-sm);
+}
+
+.request-card__label {
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+/* Estilo general para mensajes informativos */
+.message--info {
+  text-align: center;
+  padding: var(--space-xl);
+  background-color: var(--color-surface);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-sm);
+  color: var(--color-text-secondary);
+}
+
+.loading-message {
+  color-scheme: message--info; /* Hereda estilos de message--info */
+}
+
+
+@media (max-width: 768px) {
+  .app-main {
+    padding: var(--space-m);
+  }
+
+  /* Transformar tabla a tarjetas en móvil */
+  .requests-table thead {
+    display: none;
+  }
+  .requests-table, .requests-table tbody, .requests-table tr, .requests-table td {
+    display: block;
+    width: 100%;
+  }
+  .requests-table tr {
+    margin-bottom: var(--space-m);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--color-border);
+  }
+  .requests-table td {
+    border: none;
+    padding-left: 50%; /* Espacio para la etiqueta */
+    position: relative;
+  }
+  .requests-table td:before {
+    content: attr(data-label);
+    position: absolute;
+    left: var(--space-m);
+    width: 40%;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+  }
+}

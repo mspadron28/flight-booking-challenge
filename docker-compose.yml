@@ -1,0 +1,89 @@
+
+
+services:
+  # Servicio de Base de Datos PostgreSQL
+  db:
+    image: postgres:15-alpine
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+    environment:
+      - POSTGRES_USER=devuser
+      - POSTGRES_PASSWORD=devpassword
+      - POSTGRES_DB=flight_booking_db
+    ports:
+      - "5432:5432"
+
+  # Servicio de Caché con Redis
+  redis:
+    image: redis:7-alpine
+
+  # Servicio del Backend (Django)
+  backend:
+    build: ./backend
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - ./backend:/app
+    ports:
+      - "8000:8000"
+    environment:
+      - POSTGRES_USER=devuser
+      - POSTGRES_PASSWORD=devpassword
+      - POSTGRES_DB=flight_booking_db
+      - POSTGRES_HOST=db
+      - REDIS_HOST=redis
+      - EMAIL_HOST_USER=amerilokeyge@gmail.com
+      - EMAIL_HOST_PASSWORD=axko ghks nbhc lpdj
+    depends_on:
+      - db
+      - redis
+  
+  frontend:
+    image: node:20-alpine
+    command: sh -c "npm install && npm run dev -- --host"
+    volumes:
+      - ./frontend:/app
+    working_dir: /app
+    ports:
+      - "5173:5173"
+
+  # Servicio para el Worker de Celery
+  worker:
+    build: ./backend
+    command: celery -A core worker -l info
+    volumes:
+      - ./backend:/app
+    environment:
+      - POSTGRES_USER=devuser
+      - POSTGRES_PASSWORD=devpassword
+      - POSTGRES_DB=flight_booking_db
+      - POSTGRES_HOST=db
+      - REDIS_HOST=redis
+      - TZ=America/Guayaquil
+      - EMAIL_HOST_USER=amerilokeyge@gmail.com
+      - EMAIL_HOST_PASSWORD=axko ghks nbhc lpdj
+    depends_on:
+      - db
+      - redis
+
+  # Servicio para el Programador de Tareas (Celery Beat)
+  beat:
+    build: ./backend
+    command: celery -A core beat -l info --scheduler django_celery_beat.schedulers:DatabaseScheduler
+    volumes:
+      - ./backend:/app
+    environment:
+      - POSTGRES_USER=devuser
+      - POSTGRES_PASSWORD=devpassword
+      - POSTGRES_DB=flight_booking_db
+      - POSTGRES_HOST=db
+      - REDIS_HOST=redis
+      - TZ=America/Guayaquil
+      - EMAIL_HOST_USER=amerilokeyge@gmail.com
+      - EMAIL_HOST_PASSWORD=axko ghks nbhc lpdj
+    depends_on:
+      - db
+      - redis
+
+# Definimos los volúmenes para la persistencia de datos
+volumes:
+  postgres_data:
